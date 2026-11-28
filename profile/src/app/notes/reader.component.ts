@@ -6,7 +6,7 @@ import { Component, inject } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { ActivatedRoute, RouterLink } from "@angular/router";
 import { NotesStore, FONT_CSS } from "./notes.store";
-import { noteAssetUrl } from "./note-assets";
+import { projectPdfUrl } from "./note-assets";
 import { IconComponent } from "../components/icon/icon.component";
 @Component({
   providers: [MarkdownService],
@@ -47,7 +47,7 @@ import { IconComponent } from "../components/icon/icon.component";
                   @if (pdfAsset(doc); as pdf) {
                     <a class="rail-note" [class.selected]="doc.id === note()?.id"
                       [attr.aria-current]="doc.id === note()?.id ? 'page' : null"
-                      [href]="noteAssetUrl(doc.id, pdf.name)" target="_blank" rel="noopener noreferrer">{{ doc.title }}</a>
+                      [href]="projectPdfUrl(doc.id, pdf.name)" target="_blank" rel="noopener noreferrer">{{ doc.title }}</a>
                   } @else {
                   <a class="rail-note" [class.selected]="doc.id === note()?.id"
                     [attr.aria-current]="doc.id === note()?.id ? 'page' : null"
@@ -124,7 +124,7 @@ export class ReaderComponent {
   readonly store = inject(NotesStore);
   readonly params = toSignal(inject(ActivatedRoute).paramMap);
   fonts = FONT_CSS;
-  noteAssetUrl = noteAssetUrl;
+  projectPdfUrl = projectPdfUrl;
   pdfAsset(note: { assets?: { name: string; mediaType: string }[] }) {
     return note.assets?.find((asset) => asset.mediaType === "application/pdf");
   }
